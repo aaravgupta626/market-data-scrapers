@@ -121,7 +121,7 @@ def validate_price(raw: str) -> float:
 
     Strips commas, whitespace and the rupee sign. Raises
     :class:`PriceNotFoundError` on empty, non-numeric, or non-positive
-    values — a scraper must never log a placeholder as a price.
+    values - a scraper must never log a placeholder as a price.
     """
     if raw is None:
         raise PriceNotFoundError("price element was empty")
@@ -141,8 +141,8 @@ def append_row(csv_path: str | Path, row: PriceRow) -> bool:
     """Append ``row`` to a CSV log, creating it (with a header) if needed.
 
     Dedupe rule: a row is skipped when an identical
-    (timestamp, symbol, price, source) row is already in the file, or —
-    for the Yahoo source only — when the row carries the same ``as_of``
+    (timestamp, symbol, price, source) row is already in the file, or -
+    for the Yahoo source only - when the row carries the same ``as_of``
     trading day and price as an existing row for that symbol. The
     Yahoo daily close does not change between polls on the same
     trading day, and logging it five times would be five copies of one

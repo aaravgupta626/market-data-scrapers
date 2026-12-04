@@ -1,17 +1,17 @@
-"""Delta Corp price logger — rebuild of notebook 147 (2021-02-19).
+"""Delta Corp price logger - rebuild of notebook 147 (2021-02-19).
 
 What the original did and what was wrong with it
 -------------------------------------------------
 * It fetched the Moneycontrol page **once** at the top of the notebook,
-  then ``parsePrice()`` re-parsed that one stale soup on every call —
+  then ``parsePrice()`` re-parsed that one stale soup on every call -
   so the "live" log was the same price (₹86.55) fifteen times in six
   seconds, and it would never have changed no matter how long it ran.
 * ``workbook = xlsxwriter.Workbook('WebScarpe.xls')`` was followed by
-  ``worksheet = wb.add_worksheet()`` — ``wb`` was never assigned, so
+  ``worksheet = wb.add_worksheet()`` - ``wb`` was never assigned, so
   the cell raises ``NameError: name 'wb' is not defined`` before
   anything is written.
 * The only thing ever written to the workbook was placeholder text
-  (``'Hello..'``, ``'Geeks'``, ``'For'``, ``'Geeks'``) — no timestamp
+  (``'Hello..'``, ``'Geeks'``, ``'For'``, ``'Geeks'``) - no timestamp
   and no price ever made it into a file.
 * It sent no User-Agent header and had no error handling: any network
   hiccup or markup change killed the run with a bare traceback.
@@ -20,7 +20,7 @@ What this module does instead
 -----------------------------
 ``parse_price()`` fetches a **fresh** page on every call, parses it
 with the verified current Moneycontrol selectors (``#nsecp`` /
-``#bsecp`` — the 2020 ``div_live_price_wrap`` selector is dead, see
+``#bsecp`` - the 2020 ``div_live_price_wrap`` selector is dead, see
 ``src/moneycontrol.py``), and ``log_prices()`` appends real
 ``timestamp, symbol, price`` rows to a CSV in append mode, with
 dedupe and validation (``src/common.py``). Failures are caught per
@@ -29,7 +29,7 @@ counted, not fatal.
 
 Original saved result (for the record): Delta Corp ₹86.55 in the
 notebook's own saved output (the analysis report quotes ₹89.15,
-which does not appear in the notebook file — the saved output in
+which does not appear in the notebook file - the saved output in
 the .ipynb is 86.55, repeated 15 times).
 """
 

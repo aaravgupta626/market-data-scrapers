@@ -1,4 +1,4 @@
-"""Yahoo Finance price source (via yfinance) — the reliable fallback.
+"""Yahoo Finance price source (via yfinance) - the reliable fallback.
 
 Moneycontrol is the original source for both scrapers, but on
 2026-12-04 its Vodafone Idea page served an unrelated article (see
@@ -7,7 +7,7 @@ since 2020. Yahoo Finance, via ``yfinance``, is the source that
 actually returns a price for both symbols every time.
 
 Caveat, stated honestly: ``Ticker.fast_info`` returns ``None`` for
-both Indian tickers (a known yfinance gap — the same ``fast_info``
+both Indian tickers (a known yfinance gap - the same ``fast_info``
 all-``None`` behaviour seen in the sibling ``nse-market-dashboard``
 work), so this module reads the latest daily close from
 ``Ticker.history(period="1d")`` instead. That is a *daily close*, not

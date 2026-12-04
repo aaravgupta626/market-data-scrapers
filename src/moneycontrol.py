@@ -25,7 +25,7 @@ silently scraping the wrong content.
 Rate limiting / respect: one request per poll, a minimum 5 s gap
 between requests (``common.MIN_REQUEST_GAP_SECONDS``), a browser
 User-Agent, and exponential-backoff retries. Moneycontrol's robots
-rules and terms apply — this scraper is for light personal polling
+rules and terms apply - this scraper is for light personal polling
 (default 60 s interval), not bulk harvesting. If Moneycontrol starts
 serving a bot wall, use the Yahoo source instead (``src/yahoo.py``).
 """
@@ -111,7 +111,7 @@ def parse_moneycontrol_price(html: str, symbol: str) -> dict:
             }
     raise PriceNotFoundError(
         "neither #nsecp nor #bsecp found on the Moneycontrol page; "
-        "the markup has changed again — re-verify the selectors"
+        "the markup has changed again - re-verify the selectors"
     )
 
 

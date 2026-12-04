@@ -1,13 +1,13 @@
-"""Vodafone Idea price tracker — rebuild of notebook 216 (2020-12-18).
+"""Vodafone Idea price tracker - rebuild of notebook 216 (2020-12-18).
 
 What the original did and what was wrong with it
 -------------------------------------------------
-* ``priceTracker()`` was defined and **never called** — the notebook's
+* ``priceTracker()`` was defined and **never called** - the notebook's
   only price (₹6.56 in its saved output; the analysis report quotes
   ₹9.85, which does not appear in the notebook file) came from a
   one-off cell, not from the function.
 * No error handling at all: no timeout, no check on the HTTP status,
-  no guard for a missing element — ``find_all(...)[0]`` raises
+  no guard for a missing element - ``find_all(...)[0]`` raises
   ``IndexError`` the moment the markup changes, and it did change
   (the ``div_live_price_wrap`` selector is dead, see
   ``src/moneycontrol.py``).
@@ -24,7 +24,7 @@ reported and counted; the run ends with a summary instead of a
 traceback.
 
 Default source is Yahoo Finance: Moneycontrol's Vodafone Idea page
-could not be used on 2026-12-04 — it timed out once and twice
+could not be used on 2026-12-04 - it timed out once and twice
 returned HTTP 200 with an unrelated news article. The Moneycontrol
 path is still implemented and selectable with ``--source
 moneycontrol``; it refuses to scrape a wrong page (``WrongPageError``)
@@ -46,7 +46,7 @@ SYMBOL = "IDEA"
 def price_tracker(source: str = "yahoo") -> PriceRow:
     """Fetch Vodafone Idea's current price once, from a fresh fetch.
 
-    ``source`` is ``"yahoo"`` (default — Moneycontrol's IDEA page is
+    ``source`` is ``"yahoo"`` (default - Moneycontrol's IDEA page is
     unreliable, see module docstring) or ``"moneycontrol"``.
     Raises :class:`FetchError` / :class:`PriceNotFoundError` on failure.
     """
