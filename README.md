@@ -5,11 +5,11 @@ into one honest, working tool: **Delta Corp** (notebook 147) and
 **Vodafone Idea** (notebook 216). Each poll fetches fresh, validates
 the price, and appends a real `timestamp, symbol, price` row to CSV.
 
-## What was wrong with the originals — and what changed
+## What was wrong with the originals - and what changed
 
 | Notebook | Original bug | Fix in this repo |
 |---|---|---|
-| 147 Delta Corp | `wb` NameError (`wb.add_worksheet()` — `wb` never assigned) | No workbook code; CSV append via `src/common.py` |
+| 147 Delta Corp | `wb` NameError (`wb.add_worksheet()` - `wb` never assigned) | No workbook code; CSV append via `src/common.py` |
 | 147 | `parsePrice()` re-parsed **one stale soup** fetched at the top, so the "live" log was ₹86.55 fifteen times in six seconds | `parse_price()` fetches a fresh page on **every** call |
 | 147 | Wrote placeholder text (`'Hello..'`, `'Geeks'`, …) instead of timestamp+price rows | Real CSV rows: `timestamp_ist, symbol, company, price_inr, source, exchange, as_of` |
 | 216 Vodafone Idea | `priceTracker()` defined and **never called** | `price_tracker()` is called by `track_prices()` and by the CLI |
@@ -20,10 +20,10 @@ Original saved results (for the record): notebook 147's saved output
 shows Delta Corp **₹86.55** (repeated 15 times); notebook 216's saved
 output shows Vodafone Idea **₹6.56**. (The analysis report quotes
 ₹89.15 and ₹9.85 for these notebooks; neither figure appears in the
-`.ipynb` files themselves — the saved outputs in the files are 86.55
+`.ipynb` files themselves - the saved outputs in the files are 86.55
 and 6.56, so those are the numbers quoted here.)
 
-## Verified live run — 2026-12-04
+## Verified live run - 2026-12-04
 
 Run from the repo root with the shared venv (see below):
 
@@ -34,12 +34,12 @@ python -m src.cli --symbol IDEA --iterations 3 --interval 20
 
 Results (real fetches, real timestamps; full rows in `data/`):
 
-- **Delta Corp — ₹77.24 (NSE)**, Moneycontrol, 3 rows logged at
+- **Delta Corp - ₹77.24 (NSE)**, Moneycontrol, 3 rows logged at
   16:22:13, 16:22:36, 16:22:57 IST on 2026-12-04. The price is the
   market close (page stamped "04 Dec, 2026 | 03:59"; the market had
-  closed at 15:30 IST), so all three polls agree — that is a real
+  closed at 15:30 IST), so all three polls agree - that is a real
   repeated observation, not a stale parse.
-- **Vodafone Idea — ₹11.94**, Yahoo Finance daily close for
+- **Vodafone Idea - ₹11.94**, Yahoo Finance daily close for
   2026-12-04, 1 row logged at 16:23:00 IST. Polls 2–3 returned the
   same daily close and were **skipped as duplicates** by design (a
   daily close logged twice is one observation, not two).
@@ -72,14 +72,14 @@ Idea page did the same on all three attempts that day (one read
 timeout, then two wrong-article 200s). The scraper detects this
 (`WrongPageError`: the page must mention the company) and counts the
 poll as an error instead of logging garbage. **Do not trust a
-Moneycontrol scrape that does not validate the page** — a 200 status
+Moneycontrol scrape that does not validate the page** - a 200 status
 means nothing here.
 
 Because of that flakiness, the defaults are: **Moneycontrol for
 Delta Corp, Yahoo Finance for Vodafone Idea** (`--source` overrides
 either). Yahoo's `fast_info` returns `None` for both tickers, so the
 Yahoo source reads the latest daily close from
-`Ticker.history(period="1d")` — an end-of-day figure, not a live
+`Ticker.history(period="1d")` - an end-of-day figure, not a live
 tick; see `src/yahoo.py`.
 
 ## Usage
@@ -133,7 +133,7 @@ data/
 Dedupe rule (`common.append_row`): an identical
 (timestamp, symbol, price, source) row is skipped, and for the Yahoo
 source a row with the same trading-day `as_of` and price is skipped.
-A repeated Moneycontrol price at a new timestamp is kept — that is
+A repeated Moneycontrol price at a new timestamp is kept - that is
 what a price logger is for.
 
 ## Rate limiting and respecting the source
@@ -152,19 +152,19 @@ what a price logger is for.
 
 Python 3.10+, `pip install -r requirements.txt`:
 
-- `requests` — HTTP with retries
-- `beautifulsoup4` + `lxml` — HTML parsing
-- `yfinance` — Yahoo Finance source
+- `requests` - HTTP with retries
+- `beautifulsoup4` + `lxml` - HTML parsing
+- `yfinance` - Yahoo Finance source
 
 Tests: `python -m unittest discover -s tests -v` (8 tests, no network
-needed except the Yahoo module itself — the Moneycontrol tests run
+needed except the Yahoo module itself - the Moneycontrol tests run
 against the saved sample page).
 
 ## What is deliberately not in this repo
 
 - **Notebook 217 (KJPL gold scrape) is excluded.** Its site
   (kjpl.in) loads, but every `ratevalue2` cell in the static HTML
-  contains only a `-` placeholder — prices are pushed by Lightstreamer
+  contains only a `-` placeholder - prices are pushed by Lightstreamer
   JavaScript, so a plain scrape returns nothing, exactly as the
   analysis report said. No working data source was found, so there is
   nothing honest to include.
@@ -177,7 +177,7 @@ against the saved sample page).
 
 ## What I'd do next
 
-- Re-check the Moneycontrol selectors monthly — they have already
+- Re-check the Moneycontrol selectors monthly - they have already
   changed once since 2020, and the wrong-page serves may be a
   CDN/bot-mitigation behaviour that gets worse.
 - Add a `--source` auto-fallback: Moneycontrol first, Yahoo on
