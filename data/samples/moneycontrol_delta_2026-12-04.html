@@ -3510,7 +3510,7 @@ function dfpGutter_getCookie(e){
 							<li class="">
 								<a href="https://www.moneycontrol.com/msite/incred-money/" title="Invest in Unlisted Shares" onclick="javascript:GAEventTracker( 'Mega Menu Navigation - InvestNow', 'Click', 'Invest in Unlisted Shares' );"  class="pdg_btm MB15" >
 									<span class="tit-txt1">Invest in Top Unlisted || Pre-IPO Stocks</span>
-									<p class="tit-txt2">Discover the secret world of unlisted shares — analyse India's top pre-IPO companies and invest before they hit the markets</p>
+									<p class="tit-txt2">Discover the secret world of unlisted shares - analyse India's top pre-IPO companies and invest before they hit the markets</p>
 									<p class="MT5"><span class="mcp_btn_blue_tp" title="Invest Now">Invest Now</span></p>
 								</a>
 							</li>
@@ -16436,7 +16436,7 @@ Shiv Shakti Industrial Estate,,</p>
 		});
 	</script>
 <!-- End <- Free Trial popup -->
-<!-- Zoho Desk ASAP — Drop-in replacement for Verloop Chatbot -> Start -->
+<!-- Zoho Desk ASAP - Drop-in replacement for Verloop Chatbot -> Start -->
 
 <!--
   ── Launcher visibility control ─────────────────────────────────────────────
@@ -16448,8 +16448,8 @@ Shiv Shakti Industrial Estate,,</p>
       <script>window.ZohoAsapShowLauncher = true;</script>
 
   Runtime control (after page loads):
-      showZohoLauncher()   — shows the launcher bubble via SDK
-      hideZohoLauncher()   — hides the launcher bubble via SDK
+      showZohoLauncher()   - shows the launcher bubble via SDK
+      hideZohoLauncher()   - hides the launcher bubble via SDK
   ────────────────────────────────────────────────────────────────────────── -->
 <style tyle="text/css">
   im div[data-title="Get in touch with an agent."],
@@ -16518,7 +16518,7 @@ Shiv Shakti Industrial Estate,,</p>
   /* ── Internal state ── */
   var _zohoAsap = {
     configured:      false,   /* _configureZoho() has run */
-    loginAttempted:  false,   /* ASAP login invoked — prevents duplicates */
+    loginAttempted:  false,   /* ASAP login invoked - prevents duplicates */
     panelOpened:     false,   /* widget panel is currently open */
     pendingOpen:     false,   /* open widget once configured */
     pendingNav:      false    /* navigate to businessMessaging once panel opens */
@@ -16585,7 +16585,7 @@ Shiv Shakti Industrial Estate,,</p>
         });
       } catch (e) {}
 
-      /* Session variables — pass token into chat/GC flows */
+      /* Session variables - pass token into chat/GC flows */
       var _tok = getVerloopCookie("token-normal");
       try { ZohoDeskAsap.set("chat.gc.sessionVariables",  [{ name: "User_Token", value: _tok }]); } catch (e) {}
       try { ZohoDeskAsap.set("messenger.sessionVariables", [{ name: "User_Token", value: _tok }]); } catch (e) {}
@@ -16594,7 +16594,7 @@ Shiv Shakti Industrial Estate,,</p>
         window.ZOHOIM.widgetProps = { sessionVariableValues: { "User_Token": _tok } };
       } catch (e) {}
 
-      /* ASAP JWT login — runs once */
+      /* ASAP JWT login - runs once */
       if (!_zohoAsap.loginAttempted) {
         _zohoAsap.loginAttempted = true;
         window.ZohoDeskAsapReady(function () {
@@ -16603,7 +16603,7 @@ Shiv Shakti Industrial Estate,,</p>
               _buildAsapJwt(user).then(function (jwt) {
                 if (typeof successCallback === "function") { successCallback(jwt); }
                 try { ZohoDeskAsap.invoke("reload"); } catch (e) {}
-              }).catch(function () { /* JWT failed — widget still opens as partial auth */ });
+              }).catch(function () { /* JWT failed - widget still opens as partial auth */ });
             });
           } catch (e) {}
         });
@@ -16671,7 +16671,7 @@ Shiv Shakti Industrial Estate,,</p>
   function _resolveAndConfigure(onDone) {
     var token = getVerloopCookie("token-normal");
     if (!token) {
-      /* No cookie — configure as guest */
+      /* No cookie - configure as guest */
       window.ZohoDeskAsapReady(function () {
         _configureZoho(null);
         if (typeof onDone === "function") { onDone(); }
@@ -16707,13 +16707,13 @@ Shiv Shakti Industrial Estate,,</p>
 
   _resolveAndConfigure(null);
 
-  /* ── Drop-in replacement — name and call sites unchanged ── */
+  /* ── Drop-in replacement - name and call sites unchanged ── */
   function openVerloopWidget() {
     /* Set pending flags BEFORE any async work so _configureZoho() picks them up */
     _zohoAsap.pendingNav = true;
 
     if (_zohoAsap.configured) {
-      /* Already configured — open immediately (or navigate if already open) */
+      /* Already configured - open immediately (or navigate if already open) */
       if (_zohoAsap.panelOpened) {
         _zohoAsap.pendingNav = false;
         try { ZohoDeskAsap.invoke("routeTo", { page: "businessMessaging" }); } catch (e) {}
@@ -16735,7 +16735,7 @@ Shiv Shakti Industrial Estate,,</p>
   /* ── Runtime launcher control ── */
 
   /*
-    showZohoLauncher() — programmatically show the Zoho floating launcher
+    showZohoLauncher() - programmatically show the Zoho floating launcher
     bubble. Call this from any page script to reveal it after page load.
   */
   function showZohoLauncher() {
@@ -16746,7 +16746,7 @@ Shiv Shakti Industrial Estate,,</p>
   }
 
   /*
-    hideZohoLauncher() — programmatically hide the Zoho floating launcher
+    hideZohoLauncher() - programmatically hide the Zoho floating launcher
     bubble. Default behaviour; call if you showed it earlier and want to
     suppress it again.
   */
